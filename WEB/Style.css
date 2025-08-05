@@ -1,0 +1,71 @@
+/* Pengaturan dasar untuk seluruh halaman */
+body {
+    margin: 0;
+    background-color: #190c1f; /* Latar belakang ungu gelap agar pink lebih menonjol */
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Mencegah scrollbar yang tidak diinginkan */
+}
+
+/* Kontainer untuk menengahkan teks secara vertikal dan horizontal */
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Gaya utama untuk teks ucapan */
+#birthday-text {
+    font-size: 6vw; /* Ukuran font responsif */
+    font-weight: 700;
+    color: #bb1068; /* WARNA BARU: Pink Muda */
+    text-align: center;
+    /* Rangkaian animasi yang akan dijalankan pada teks */
+    animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Menambahkan kursor yang berkedip di akhir teks saat mengetik */
+#birthday-text::after {
+    content: '_';
+    display: inline-block;
+    color: #ffcce6; /* WARNA BARU: Pink Muda */
+    animation: pulse-glow 2s infinite ease-in-out, blink-cursor 0.8s infinite;
+}
+
+/* Pengaturan untuk semua canvas agar menumpuk dengan benar */
+#particle-canvas, #streak-canvas, #confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Membuat canvas tidak bisa diklik */
+}
+
+/* Urutan lapisan canvas (z-index) */
+#particle-canvas { z-index: 1; }
+#streak-canvas   { z-index: 2; }
+#confetti-canvas { z-index: 3; }
+.center-container{ z-index: 4; } /* Teks paling depan */
+
+
+/* KUMPULAN ANIMASI (KEYFRAMES) */
+
+/* Animasi untuk efek cahaya berdenyut dengan warna pink */
+@keyframes pulse-glow {
+    0%, 100% {
+        text-shadow:
+            0 0 7px #ffcce6, 0 0 14px #ffcce6, 0 0 28px #ffb3d9, 0 0 56px #ffb3d9;
+    }
+    50% {
+        text-shadow:
+            0 0 14px #ffe0f2, 0 0 28px #ffe0f2, 0 0 56px #ffc2e1, 0 0 112px #ffc2e1;
+    }
+}
+
+/* Animasi untuk kursor yang berkedip */
+@keyframes blink-cursor {
+    50% { opacity: 0; }
+}
